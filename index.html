@@ -1,55 +1,323 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Top Drawer | Tech Store</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="Style.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Top Drawer | Tech Store</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="Style.css" rel="stylesheet">
 </head>
+
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
- <div class="container">
-  <a class="navbar-brand" href="#home">Top <span>Drawer</span></a>
-  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
-  <div class="collapse navbar-collapse" id="menu">
-   <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-    <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
-    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-    <li class="nav-item"><button class="btn btn-accent" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-controls="cart">Cart (<span id="cartCount">0</span>)</button></li>
-   </ul>
-  </div>
- </div>
-</nav>
-<main>
-<section id="home" class="container py-4">
- <div id="hero" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
-  <div class="carousel-indicators"><button type="button" data-bs-target="#hero" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button><button type="button" data-bs-target="#hero" data-bs-slide-to="1" aria-label="Slide 2"></button><button type="button" data-bs-target="#hero" data-bs-slide-to="2" aria-label="Slide 3"></button></div>
-  <div class="carousel-inner">
-   <div class="carousel-item active"><div class="hero-slide"><img src="images/headset.png" alt="RGB gaming headset"><div class="hero-copy"><p class="eyebrow">FEATURED TECH</p><h1>Gaming Headset</h1><p>Explore immersive audio.</p><a href="#products" class="btn btn-accent">Shop products</a></div></div></div>
-   <div class="carousel-item"><div class="hero-slide"><img src="images/smartphone.png" alt="Smartphone"><div class="hero-copy"><p class="eyebrow">FEATURED TECH</p><h2>Smartphone</h2><p>Discover our mobile collection.</p><a href="#products" class="btn btn-accent">Shop products</a></div></div></div>
-   <div class="carousel-item"><div class="hero-slide"><img src="images/smartwatch.png" alt="Smart watch"><div class="hero-copy"><p class="eyebrow">FEATURED TECH</p><h2>Smart Watch</h2><p>Everyday smart accessories.</p><a href="#products" class="btn btn-accent">Shop products</a></div></div></div>
-  </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#hero" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Previous</span></button>
-  <button class="carousel-control-next" type="button" data-bs-target="#hero" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Next</span></button>
- </div>
-</section>
-<section id="products" class="container py-5">
- <p class="eyebrow">OUR COLLECTION</p><h2>Products</h2>
- <div class="row g-3 my-3"><div class="col-md-7"><label for="search" class="visually-hidden">Search products</label><input id="search" class="form-control" placeholder="Search products..."></div><div class="col-md-5"><label for="category" class="visually-hidden">Category</label><select id="category" class="form-select"><option value="All">All categories</option><option>Audio</option><option>Mobile</option><option>Gaming</option><option>Computing</option><option>Camera</option><option>Wearables</option></select></div></div>
- <div id="productGrid" class="row g-4"></div><p id="empty" class="d-none">No products found.</p>
-</section>
-<section id="about" class="container py-5"><div class="info-panel"><h2>About Us</h2><p>Welcome to Top Drawer, a practice electronics storefront featuring a collection of gadgets and accessories.</p></div></section>
-<section id="contact" class="container py-5"><div class="info-panel"><h2>Contact Us</h2><p>This is a demo store. Contact details can be added here later.</p></div></section>
-</main>
-<footer class="text-center py-4">&copy; 2026 Top Drawer. Practice project.</footer>
-<div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="cart" aria-labelledby="cartTitle">
- <div class="offcanvas-header"><h2 id="cartTitle" class="offcanvas-title">Your cart</h2><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
- <div class="offcanvas-body"><div id="cartItems"></div><hr><p id="cartTotal"></p><button class="btn btn-outline-light" id="clearCart">Clear cart</button><p class="small mt-3">Demo only — no real payments or orders.</p></div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="script.js"></script>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="#home">
+                Top <span>Drawer</span>
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Toggle menu">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="btn btn-accent"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#cart"
+                            aria-controls="cart">
+
+                            Cart (<span id="cartCount">0</span>)
+                        </button>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Home Slider -->
+        <section id="home" class="container py-4">
+
+            <div id="hero"
+                class="carousel slide"
+                data-bs-ride="carousel"
+                data-bs-interval="4500">
+
+                <!-- Slider Indicators -->
+                <div class="carousel-indicators">
+
+                    <button type="button"
+                        data-bs-target="#hero"
+                        data-bs-slide-to="0"
+                        class="active"
+                        aria-current="true"
+                        aria-label="Slide 1">
+                    </button>
+
+                    <button type="button"
+                        data-bs-target="#hero"
+                        data-bs-slide-to="1"
+                        aria-label="Slide 2">
+                    </button>
+
+                    <button type="button"
+                        data-bs-target="#hero"
+                        data-bs-slide-to="2"
+                        aria-label="Slide 3">
+                    </button>
+
+                </div>
+
+                <div class="carousel-inner">
+
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="hero-slide">
+
+                            <img src="./headset.png"
+                                alt="RGB Gaming Headset">
+
+                            <div class="hero-copy">
+                                <p class="eyebrow">FEATURED TECH</p>
+                                <h1>Gaming Headset</h1>
+                                <p>Explore immersive audio.</p>
+
+                                <a href="#products" class="btn btn-accent">
+                                    Shop products
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="hero-slide">
+
+                            <img src="./smartphone.png"
+                                alt="Smartphone">
+
+                            <div class="hero-copy">
+                                <p class="eyebrow">FEATURED TECH</p>
+                                <h2>Smartphone</h2>
+                                <p>Discover our mobile collection.</p>
+
+                                <a href="#products" class="btn btn-accent">
+                                    Shop products
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="carousel-item">
+                        <div class="hero-slide">
+
+                            <img src="./smartwatch.png"
+                                alt="Smart Watch">
+
+                            <div class="hero-copy">
+                                <p class="eyebrow">FEATURED TECH</p>
+                                <h2>Smart Watch</h2>
+                                <p>Everyday smart accessories.</p>
+
+                                <a href="#products" class="btn btn-accent">
+                                    Shop products
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Previous Button -->
+                <button class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#hero"
+                    data-bs-slide="prev">
+
+                    <span class="carousel-control-prev-icon"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+
+                <!-- Next Button -->
+                <button class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#hero"
+                    data-bs-slide="next">
+
+                    <span class="carousel-control-next-icon"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="container py-5">
+
+            <p class="eyebrow">OUR COLLECTION</p>
+            <h2>Products</h2>
+
+            <!-- Search and Filter -->
+            <div class="row g-3 my-3">
+
+                <div class="col-md-7">
+                    <label for="search" class="visually-hidden">
+                        Search products
+                    </label>
+
+                    <input type="search"
+                        id="search"
+                        class="form-control"
+                        placeholder="Search products...">
+                </div>
+
+                <div class="col-md-5">
+                    <label for="category" class="visually-hidden">
+                        Category
+                    </label>
+
+                    <select id="category" class="form-select">
+                        <option value="All">All categories</option>
+                        <option value="Audio">Audio</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Gaming">Gaming</option>
+                        <option value="Computing">Computing</option>
+                        <option value="Camera">Camera</option>
+                        <option value="Wearables">Wearables</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Products loaded through JavaScript -->
+            <div id="productGrid" class="row g-4"></div>
+
+            <p id="empty" class="d-none">
+                No products found.
+            </p>
+
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="container py-5">
+
+            <div class="info-panel">
+                <h2>About Us</h2>
+
+                <p>
+                    Welcome to Top Drawer, a practice electronics
+                    storefront featuring a collection of gadgets
+                    and accessories.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="container py-5">
+
+            <div class="info-panel">
+                <h2>Contact Us</h2>
+
+                <p>
+                    This is a demo store. Contact details can be
+                    added here later.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-4">
+        &copy; 2026 Top Drawer. Practice project.
+    </footer>
+
+    <!-- Shopping Cart -->
+    <div class="offcanvas offcanvas-end text-bg-dark"
+        tabindex="-1"
+        id="cart"
+        aria-labelledby="cartTitle">
+
+        <div class="offcanvas-header">
+
+            <h2 id="cartTitle" class="offcanvas-title">
+                Your cart
+            </h2>
+
+            <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close">
+            </button>
+
+        </div>
+
+        <div class="offcanvas-body">
+
+            <div id="cartItems"></div>
+
+            <hr>
+
+            <p id="cartTotal"></p>
+
+            <button class="btn btn-outline-light" id="clearCart">
+                Clear cart
+            </button>
+
+            <p class="small mt-3">
+                Demo only — no real payments or orders.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+
 </body>
 </html>
