@@ -1,31 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>Top Drawer | Tech Store</title>
 
-    <!-- Website Description -->
+    <!-- SEO -->
     <meta name="description"
-        content="Explore Top Drawer, a modern responsive
-        electronics store featuring gaming accessories,
-        smartphones, laptops, cameras and smart gadgets.">
+        content="Explore Top Drawer, a modern electronics store featuring gaming accessories, smartphones, laptops, cameras and smart gadgets.">
 
-    <!-- Open Graph Social Media Preview -->
+    <meta name="keywords"
+        content="Top Drawer, Tech Store, Electronics, Gaming, Smartphone, Laptop, Camera">
+
+    <meta name="author" content="Abdul Haseeb">
+
+    <!-- Open Graph / Social Media Preview -->
+
+    <meta property="og:type" content="website">
+
     <meta property="og:title"
         content="Top Drawer | Tech Store">
 
     <meta property="og:description"
-        content="Explore our modern electronics store
-        featuring gaming accessories, smartphones,
-        laptops, cameras and smart gadgets.">
+        content="Shop smart, live better! Explore gaming accessories, smartphones, laptops, cameras and smart gadgets at Top Drawer.">
+
+    <meta property="og:url"
+        content="https://aha2962009.github.io/Top-drawer/">
+
+    <meta property="og:site_name"
+        content="Top Drawer">
+
+    <!-- Social Media Preview Image -->
 
     <meta property="og:image"
-        content="https://aha2962009.github.io/Top-drawer/preview.png">
+        content="https://aha2962009.github.io/Top-drawer/preview.png?v=2">
 
     <meta property="og:image:secure_url"
-        content="https://aha2962009.github.io/Top-drawer/preview.png">
+        content="https://aha2962009.github.io/Top-drawer/preview.png?v=2">
 
     <meta property="og:image:type"
         content="image/png">
@@ -37,18 +52,10 @@
         content="630">
 
     <meta property="og:image:alt"
-        content="Top Drawer Tech Store">
-
-    <meta property="og:url"
-        content="https://aha2962009.github.io/Top-drawer/">
-
-    <meta property="og:type"
-        content="website">
-
-    <meta property="og:site_name"
-        content="Top Drawer">
+        content="Top Drawer - Premium Tech Store">
 
     <!-- Twitter / X Preview -->
+
     <meta name="twitter:card"
         content="summary_large_image">
 
@@ -56,17 +63,23 @@
         content="Top Drawer | Tech Store">
 
     <meta name="twitter:description"
-        content="Explore Top Drawer, a responsive
-        electronics e-commerce practice website.">
+        content="Shop smart, live better! Discover modern electronics and gaming accessories.">
 
     <meta name="twitter:image"
-        content="https://aha2962009.github.io/Top-drawer/preview.png">
+        content="https://aha2962009.github.io/Top-drawer/preview.png?v=2">
+
+    <!-- Canonical URL -->
+
+    <link rel="canonical"
+        href="https://aha2962009.github.io/Top-drawer/">
 
     <!-- Bootstrap CSS -->
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet">
 
     <!-- Custom CSS -->
+
     <link href="Style.css" rel="stylesheet">
 
 </head>
@@ -74,7 +87,9 @@
 <body>
 
     <!-- Navbar -->
+
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
         <div class="container">
 
             <a class="navbar-brand" href="#home">
@@ -87,48 +102,65 @@
                 data-bs-target="#menu"
                 aria-controls="menu"
                 aria-expanded="false"
-                aria-label="Toggle menu">
+                aria-label="Toggle navigation">
 
                 <span class="navbar-toggler-icon"></span>
+
             </button>
 
             <div class="collapse navbar-collapse" id="menu">
+
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#home">Home</a>
+                        <a class="nav-link" href="#home">
+                            Home
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#products">Products</a>
+                        <a class="nav-link" href="#products">
+                            Products
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
+                        <a class="nav-link" href="#about">
+                            About
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
+                        <a class="nav-link" href="#contact">
+                            Contact
+                        </a>
                     </li>
 
                     <li class="nav-item">
+
                         <button class="btn btn-accent"
                             data-bs-toggle="offcanvas"
                             data-bs-target="#cart"
                             aria-controls="cart">
 
                             Cart (<span id="cartCount">0</span>)
+
                         </button>
+
                     </li>
 
                 </ul>
+
             </div>
+
         </div>
+
     </nav>
 
     <main>
 
         <!-- Home Slider -->
+
         <section id="home" class="container py-4">
 
             <div id="hero"
@@ -137,6 +169,7 @@
                 data-bs-interval="4500">
 
                 <!-- Slider Indicators -->
+
                 <div class="carousel-indicators">
 
                     <button type="button"
@@ -164,129 +197,180 @@
                 <div class="carousel-inner">
 
                     <!-- Slide 1 -->
+
                     <div class="carousel-item active">
+
                         <div class="hero-slide">
 
                             <img src="./headset.png"
                                 alt="RGB Gaming Headset">
 
                             <div class="hero-copy">
-                                <p class="eyebrow">FEATURED TECH</p>
+
+                                <p class="eyebrow">
+                                    FEATURED TECH
+                                </p>
+
                                 <h1>Gaming Headset</h1>
+
                                 <p>Explore immersive audio.</p>
 
-                                <a href="#products" class="btn btn-accent">
-                                    Shop products
+                                <a href="#products"
+                                    class="btn btn-accent">
+                                    Shop Products
                                 </a>
+
                             </div>
 
                         </div>
+
                     </div>
 
                     <!-- Slide 2 -->
+
                     <div class="carousel-item">
+
                         <div class="hero-slide">
 
                             <img src="./smartphone.png"
                                 alt="Smartphone">
 
                             <div class="hero-copy">
-                                <p class="eyebrow">FEATURED TECH</p>
+
+                                <p class="eyebrow">
+                                    FEATURED TECH
+                                </p>
+
                                 <h2>Smartphone</h2>
+
                                 <p>Discover our mobile collection.</p>
 
-                                <a href="#products" class="btn btn-accent">
-                                    Shop products
+                                <a href="#products"
+                                    class="btn btn-accent">
+                                    Shop Products
                                 </a>
+
                             </div>
 
                         </div>
+
                     </div>
 
                     <!-- Slide 3 -->
+
                     <div class="carousel-item">
+
                         <div class="hero-slide">
 
                             <img src="./smartwatch.png"
                                 alt="Smart Watch">
 
                             <div class="hero-copy">
-                                <p class="eyebrow">FEATURED TECH</p>
+
+                                <p class="eyebrow">
+                                    FEATURED TECH
+                                </p>
+
                                 <h2>Smart Watch</h2>
+
                                 <p>Everyday smart accessories.</p>
 
-                                <a href="#products" class="btn btn-accent">
-                                    Shop products
+                                <a href="#products"
+                                    class="btn btn-accent">
+                                    Shop Products
                                 </a>
+
                             </div>
 
                         </div>
+
                     </div>
 
                 </div>
 
                 <!-- Previous Button -->
+
                 <button class="carousel-control-prev"
                     type="button"
                     data-bs-target="#hero"
                     data-bs-slide="prev">
 
                     <span class="carousel-control-prev-icon"></span>
-                    <span class="visually-hidden">Previous</span>
+
+                    <span class="visually-hidden">
+                        Previous
+                    </span>
+
                 </button>
 
                 <!-- Next Button -->
+
                 <button class="carousel-control-next"
                     type="button"
                     data-bs-target="#hero"
                     data-bs-slide="next">
 
                     <span class="carousel-control-next-icon"></span>
-                    <span class="visually-hidden">Next</span>
+
+                    <span class="visually-hidden">
+                        Next
+                    </span>
+
                 </button>
 
             </div>
+
         </section>
 
         <!-- Products Section -->
+
         <section id="products" class="container py-5">
 
             <p class="eyebrow">OUR COLLECTION</p>
+
             <h2>Products</h2>
 
             <!-- Search and Filter -->
+
             <div class="row g-3 my-3">
 
                 <div class="col-md-7">
+
                     <label for="search" class="visually-hidden">
-                        Search products
+                        Search Products
                     </label>
 
                     <input type="search"
                         id="search"
                         class="form-control"
                         placeholder="Search products...">
+
                 </div>
 
                 <div class="col-md-5">
+
                     <label for="category" class="visually-hidden">
                         Category
                     </label>
 
                     <select id="category" class="form-select">
-                        <option value="All">All categories</option>
+
+                        <option value="All">All Categories</option>
                         <option value="Audio">Audio</option>
                         <option value="Mobile">Mobile</option>
                         <option value="Gaming">Gaming</option>
                         <option value="Computing">Computing</option>
                         <option value="Camera">Camera</option>
                         <option value="Wearables">Wearables</option>
+
                     </select>
+
                 </div>
 
             </div>
 
             <!-- Products loaded through JavaScript -->
+
             <div id="productGrid" class="row g-4"></div>
 
             <p id="empty" class="d-none">
@@ -296,30 +380,36 @@
         </section>
 
         <!-- About Section -->
+
         <section id="about" class="container py-5">
 
             <div class="info-panel">
+
                 <h2>About Us</h2>
 
                 <p>
-                    Welcome to Top Drawer, a practice electronics
-                    storefront featuring a collection of gadgets
-                    and accessories.
+                    Welcome to Top Drawer, a modern electronics
+                    storefront featuring gaming accessories,
+                    smartphones, laptops, cameras and smart gadgets.
                 </p>
+
             </div>
 
         </section>
 
         <!-- Contact Section -->
+
         <section id="contact" class="container py-5">
 
             <div class="info-panel">
+
                 <h2>Contact Us</h2>
 
                 <p>
                     This is a demo store. Contact details can be
                     added here later.
                 </p>
+
             </div>
 
         </section>
@@ -327,11 +417,15 @@
     </main>
 
     <!-- Footer -->
+
     <footer class="text-center py-4">
-        &copy; 2026 Top Drawer. Practice project.
+
+        &copy; 2026 Top Drawer. Practice Project.
+
     </footer>
 
     <!-- Shopping Cart -->
+
     <div class="offcanvas offcanvas-end text-bg-dark"
         tabindex="-1"
         id="cart"
@@ -340,7 +434,7 @@
         <div class="offcanvas-header">
 
             <h2 id="cartTitle" class="offcanvas-title">
-                Your cart
+                Your Cart
             </h2>
 
             <button type="button"
@@ -359,8 +453,9 @@
 
             <p id="cartTotal"></p>
 
-            <button class="btn btn-outline-light" id="clearCart">
-                Clear cart
+            <button class="btn btn-outline-light"
+                id="clearCart">
+                Clear Cart
             </button>
 
             <p class="small mt-3">
@@ -368,13 +463,18 @@
             </p>
 
         </div>
+
     </div>
 
     <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
 
     <!-- Custom JavaScript -->
+
     <script src="script.js"></script>
 
 </body>
+
 </html>
