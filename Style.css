@@ -1,43 +1,384 @@
-:root { --bg:#121212; --panel:#1e1e1e; --accent:#00bfff; --muted:#cbd5e1; }
-html { scroll-behavior:smooth; scroll-padding-top:85px; }
-body { margin:0; background:var(--bg); color:#f1f5f9; font-family:Arial,sans-serif; }
-p { color:var(--muted); }
-.navbar, footer { background:var(--panel); }
-.navbar { padding:12px 0; }
-.navbar-brand { font-size:1.65rem; font-weight:700; }
-.navbar-brand span, .eyebrow { color:var(--accent); }
-.navbar .nav-link { color:#f1f5f9; }
-.navbar .nav-link:hover { color:var(--accent); }
-.btn-accent { background:var(--accent); color:#101116; font-weight:600; border:0; }
-.btn-accent:hover { background:#70d8ff; color:#101116; }
-.hero-slide { position:relative; min-height:360px; height:clamp(360px,42vw,500px); background:#101116; overflow:hidden; }
-.hero-slide img { position:absolute; right:0; top:0; width:68%; height:100%; object-fit:cover; }
-.hero-slide::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#101116 0%,#101116 25%,rgba(16,17,22,.75) 40%,transparent 65%); pointer-events:none; }
-.hero-copy { position:absolute; z-index:1; left:7%; top:50%; transform:translateY(-50%); max-width:45%; }
-.hero-copy h1,.hero-copy h2 { font-size:clamp(1.8rem,4vw,3.4rem); font-weight:700; }
-.eyebrow { font-size:.8rem; font-weight:700; letter-spacing:.14em; }
-#hero { border-radius:15px; overflow:hidden; }
-.carousel-control-prev,.carousel-control-next { width:5%; z-index:2; }
-.carousel-indicators { z-index:3; }
-.info-panel,.product-card { background:var(--panel); border:1px solid #34383d; border-radius:15px; }
-.info-panel { padding:24px; }
-.product-card { height:100%; overflow:hidden; display:flex; flex-direction:column; }
-.product-card img { width:100%; aspect-ratio: 488 / 300; object-fit:cover; background:#101116; }
-.product-card .card-body { padding:16px; display:flex; flex-direction:column; flex:1; }
-.product-card .btn { margin-top:auto; }
-.product-card h3 { font-size:1.15rem; }
-.price { color:var(--accent); font-weight:700; }
-.form-control,.form-select { background-color:#1e1e1e; color:#f1f5f9; border-color:#41464d; }
-.form-control:focus,.form-select:focus { background-color:#1e1e1e; color:white; }
-.form-control::placeholder { color:#aeb8c4; }
-footer { margin-top:24px; }
-@media(max-width:767px) {
- .hero-slide { height:360px; min-height:0; }
- .hero-slide img { width:100%; height:65%; object-fit:contain; }
- .hero-slide::after { background:linear-gradient(0deg,#101116 0%,#101116 30%,transparent 65%); }
- .hero-copy { top:auto; bottom:32px; left:10%; transform:none; max-width:80%; }
- .hero-copy h1,.hero-copy h2 { font-size:1.6rem; }
- .hero-copy p { margin-bottom:5px; }
- .carousel-control-prev,.carousel-control-next { width:8%; }
+
+/* =========================
+   Global Settings
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background-color: #121212;
+    color: #F1F5F9;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    color: #F1F5F9;
+    font-weight: 600;
+}
+
+p {
+    color: #CBD5E1;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================
+   Navbar
+========================= */
+
+.navbar {
+    background-color: #1e1e1e;
+    padding: 12px 0;
+    border-bottom: 1px solid #303030;
+}
+
+.navbar-brand {
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+}
+
+.navbar-brand span {
+    color: #00bfff;
+}
+
+.navbar .nav-link {
+    color: white;
+    padding: 8px 12px;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #00bfff;
+}
+
+.navbar-toggler {
+    border: 1px solid #00bfff;
+}
+
+/* =========================
+   Accent Button
+========================= */
+
+.btn-accent {
+    background-color: #00bfff;
+    color: #07111a;
+    border: none;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 10px 18px;
+    transition: 0.3s ease;
+}
+
+.btn-accent:hover {
+    background-color: #38d1ff;
+    color: #000;
+}
+
+/* =========================
+   Hero Slider
+========================= */
+
+#hero {
+    background-color: #101116;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.hero-slide {
+    position: relative;
+    height: clamp(300px, 42vw, 500px);
+    background-color: #101116;
+    overflow: hidden;
+}
+
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    opacity: 0.65;
+}
+
+.hero-copy {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    z-index: 2;
+    max-width: 75%;
+    text-shadow: 0 2px 8px #000;
+}
+
+.hero-copy h1,
+.hero-copy h2 {
+    font-size: clamp(24px, 4vw, 48px);
+    font-weight: 700;
+}
+
+.hero-copy p {
+    color: #e2e8f0;
+}
+
+.eyebrow {
+    color: #00bfff !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 8%;
+    z-index: 3;
+}
+
+.carousel-indicators {
+    z-index: 3;
+}
+
+.carousel-indicators button {
+    background-color: #00bfff;
+}
+
+/* =========================
+   Products Section
+========================= */
+
+#products h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.form-control,
+.form-select {
+    background-color: #222;
+    color: white;
+    border: 1px solid #383838;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #222;
+    color: white;
+    border-color: #00bfff;
+    box-shadow: 0 0 0 0.2rem rgba(0,191,255,0.15);
+}
+
+.form-control::placeholder {
+    color: #aaa;
+}
+
+/* =========================
+   Product Cards
+========================= */
+
+.product-card {
+    height: 100%;
+    background-color: #1e1e1e;
+    border: 1px solid #303030;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,191,255,0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background-color: #101116;
+    display: block;
+}
+
+.product-card .card-body {
+    padding: 18px;
+}
+
+.product-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.product-card .price {
+    color: #00bfff;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.product-card .btn {
+    width: 100%;
+}
+
+/* =========================
+   About and Contact
+========================= */
+
+.info-panel {
+    background-color: #1e1e1e;
+    border: 1px solid #303030;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+}
+
+.info-panel h2 {
+    margin-bottom: 15px;
+}
+
+/* =========================
+   Shopping Cart
+========================= */
+
+.offcanvas {
+    background-color: #1e1e1e !important;
+    color: white;
+}
+
+#cartTotal {
+    font-size: 20px;
+    font-weight: 600;
+    color: #00bfff;
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+    background-color: #1e1e1e;
+    color: #CBD5E1;
+    margin-top: 25px;
+    border-top: 1px solid #303030;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 991px) {
+
+    .navbar-brand {
+        font-size: 25px;
+    }
+
+    .navbar-collapse {
+        padding: 15px 0;
+    }
+
+    .navbar .nav-link {
+        padding: 10px 0;
+    }
+
+    .product-card img {
+        height: 220px;
+    }
+
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 767px) {
+
+    .navbar-brand {
+        font-size: 23px;
+    }
+
+    .hero-slide {
+        height: 300px;
+    }
+
+    .hero-copy {
+        left: 12%;
+    }
+
+    #hero {
+        border-radius: 10px;
+    }
+
+    #products h2 {
+        font-size: 26px;
+    }
+
+    .product-card img {
+        height: 210px;
+    }
+
+    .info-panel {
+        padding: 20px;
+    }
+
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 480px) {
+
+    .navbar-brand {
+        font-size: 20px;
+    }
+
+    .hero-slide {
+        height: 260px;
+    }
+
+    .hero-copy h1,
+    .hero-copy h2 {
+        font-size: 24px;
+    }
+
+    .hero-copy p {
+        font-size: 14px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+    }
+
+    .product-card img {
+        height: 200px;
+    }
+
+    .product-card .card-body {
+        padding: 14px;
+    }
+
+}
+
+/* =========================
+   Large Desktop
+========================= */
+
+@media (min-width: 1200px) {
+
+    .hero-slide {
+        height: 500px;
+    }
+
+    .product-card img {
+        height: 250px;
+    }
+
+}
