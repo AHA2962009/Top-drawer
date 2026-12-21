@@ -19,7 +19,7 @@ try {
 function renderProducts() {
  const q=$('search').value.trim().toLowerCase(), cat=$('category').value;
  const list=products.filter(p=>p.name.toLowerCase().includes(q)&&(cat==='All'||p.category===cat));
- $('productGrid').innerHTML=list.map(p=>`<div class="col-12 col-sm-6 col-lg-4 col-xl-3"><article class="product-card"><img src="images/${p.image}" alt="${p.name}" loading="lazy"><div class="card-body"><p class="eyebrow mb-2">${p.category}</p><h3>${p.name}</h3><p class="price">${money(p.price)}</p><button class="btn btn-accent" data-add="${p.id}">Add to cart</button></div></article></div>`).join('');
+ $('productGrid').innerHTML=list.map(p=>`<div class="col-12 col-sm-6 col-lg-4 col-xl-3"><article class="product-card"><img src="${p.image}" alt="${p.name}" loading="lazy"><div class="card-body"><p class="eyebrow mb-2">${p.category}</p><h3>${p.name}</h3><p class="price">${money(p.price)}</p><button class="btn btn-accent" data-add="${p.id}">Add to cart</button></div></article></div>`).join('');
  $('empty').classList.toggle('d-none',list.length!==0);
 }
 function renderCart() {
